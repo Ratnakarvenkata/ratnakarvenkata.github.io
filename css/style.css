@@ -1,0 +1,97 @@
+/* Coming-soon page: Malladi Venkata Ratnakar */
+
+:root {
+  --bg: #050914;
+  --text: #eaf6ff;
+  --dim: rgba(234, 246, 255, 0.62);
+  --faint: rgba(234, 246, 255, 0.38);
+  --line: rgba(114, 207, 255, 0.18);
+  --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse 80% 60% at 50% 42%, #151744 0%, var(--bg) 70%);
+  color: var(--text);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+/* Very light graph-paper mesh, like a heart-monitor screen; fades out towards the edges */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none;
+  --minor: rgba(114, 207, 255, 0.035);
+  --major: rgba(114, 207, 255, 0.07);
+  background-image:
+    linear-gradient(var(--major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--major) 1px, transparent 1px),
+    linear-gradient(var(--minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 30%, transparent 100%);
+}
+@media (max-width: 700px) { body::before { background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; } }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.content {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  padding: 0 24px calc(40px + env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: 14px; text-align: center;
+  pointer-events: none;
+  opacity: 0; transform: translateY(12px);
+  animation: rise 1.6s ease 1.2s forwards;
+}
+.content a { pointer-events: auto; }
+.name {
+  margin: 0; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.32em; text-transform: uppercase; color: var(--faint);
+}
+h1 {
+  margin: 0; font-size: clamp(28px, 5vw, 52px); font-weight: 700;
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #49a8ff, #a78bfa, #e879f9, #fb7185, #fbbf24);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: flow 8s linear infinite;
+}
+.sub { margin: 0; font-size: clamp(14px, 1.6vw, 17px); color: var(--dim); max-width: 46ch; }
+.links { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+.links a {
+  color: var(--text); text-decoration: none; font-size: 14px;
+  padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(10, 18, 34, 0.5); backdrop-filter: blur(6px);
+  transition: border-color 0.25s, background 0.25s;
+}
+.links a { display: inline-flex; align-items: center; gap: 8px; }
+.links svg { width: 16px; height: 16px; fill: currentColor; flex: none; opacity: 0.85; transition: opacity 0.25s, transform 0.25s; }
+.links a:hover svg, .links a:focus-visible svg { opacity: 1; transform: scale(1.1); }
+.links a:hover, .links a:focus-visible {
+  border-color: rgba(167, 139, 250, 0.7); background: rgba(167, 139, 250, 0.12); outline: none;
+}
+.status {
+  position: fixed; top: calc(24px + env(safe-area-inset-top)); left: 0; right: 0;
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--faint);
+  pointer-events: none;
+}
+.status i {
+  width: 7px; height: 7px; border-radius: 50%; background: #e879f9;
+  box-shadow: 0 0 12px #e879f9; opacity: 0.6; will-change: transform;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes flow { to { background-position: -200% 0; } }
+@media (max-width: 440px) { .links { gap: 8px; } .links a { padding: 8px 13px; gap: 6px; font-size: 13px; } .links svg { width: 14px; height: 14px; } }
+@media (max-height: 560px) { .content { gap: 8px; padding-bottom: 20px; } .sub { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .content { animation: none; opacity: 1; transform: none; }
+  h1 em { animation: none; }
+}
